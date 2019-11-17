@@ -8,9 +8,6 @@ SMTP是一种提供可靠且有效的电子邮件传输的协议。SMTP是建立
 ```java
 //通过EmailKit.Config对象来获取SMTPService对象的方法
 SMTPService service = EmailKit.useSMTPService(config);
-
-//若已使用全局配置参数，可以通过下列代码获取SMTPService对象
-SMTPService service = EmailKit.useSMTPService();
 ```
 ## IMAP简述
 IMAP（Internet Mail Access Protocol）以前称作交互邮件访问协议（Interactive Mail Access Protocol），是一个应用层协议。IMAP是斯坦福大学在1986年开发的一种邮件获取协议。它的主要作用是邮件客户端可以通过这种协议从邮件服务器上获取邮件的信息，下载邮件等。当前的权威定义是RFC3501。IMAP协议运行在TCP/IP协议之上，使用的端口是143。它与POP3协议的主要区别是用户可以不用把所有的邮件全部下载，可以通过客户端直接对服务器上的邮件进行操作。
@@ -22,9 +19,6 @@ IMAP（Internet Mail Access Protocol）以前称作交互邮件访问协议（In
 ```java
 //通过EmailKit.Config对象来获取SMTPService对象的方法
 IMAPService service = EmailKit.useIMAPService(config);
-
-//若已使用全局配置参数，可以通过下列代码获取SMTPService对象
-IMAPService service = EmailKit.useIMAPService();
 ```
 
 ## 获取授权码与开启IMAP/SMTP服务
