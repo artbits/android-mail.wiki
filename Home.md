@@ -17,7 +17,7 @@ allprojects {
 步骤二、在项目的app模块下的build.gradle里加：
 ```gradle
 dependencies {
-    implementation 'com.github.mailhu:emailkit:4.0.0'
+    implementation 'com.github.mailhu:emailkit:4.1.0'
 }
 ```
 注：因为该库内部使用了Java 8新特性，可能你的项目依赖该框架在构建时出现如下错误：
