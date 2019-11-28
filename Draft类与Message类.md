@@ -31,16 +31,14 @@ draft.setSubject("这是一封测试邮件");
 //邮件正文（纯文本类型）
 draft.setText("Hello world !");
 //邮件正文（HTML类型）
-String html = "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n" +
-        "</head>\n" + "<body>\n<h1>Hello world !</h1>\n</body>\n</html>";
-draft.setHTML(html);
+draft.setHTML("<h1>Hello world !</h1>");
 
 //设置附件
 File file = new File("...");
 draft.setAttachment(file);
 ```
 ## Message类
-Message类是一个邮件消息类，使用EmailKit的开发者不能自己创建该类的对象，只能由EmailKit操作邮箱时返回该对象。目前Message类可以使用的方法如下：
+Message类是一个邮件消息类，使用EmailKit的开发者不能自己创建该类的对象，只能由EmailKit操作邮箱时返回该对象。Message类提供的方法如下：
 ```java
 Message msg;
 
@@ -63,11 +61,28 @@ String subject = msg.getSubject();
 
 //以上方法在获取到Message对象时即可拿到数据，以下方法是懒加载，只有调用时才会去拉取数据。
 
-//邮件正文
-String mianBody = msg.getContent().getMainBody();
-//邮件中的附件（该功能有概率出现缺陷，待有优化）
-List<File> fileList = msg.getContent().getAttachments();
+//正文的文本类型（text/plain或text/html）
+String type = msg.getContent().getMainBody().getType();
+//正文的内容
+String text = msg.getContent().getMainBody().getText();
+//获取附件
+List<Message.Content.Attachment> attachmentList = msg.getContent().getAttachmentList();
+//判断该封邮件是否存在附件
+if (attachmentList != null) {
+    for (Message.Content.Attachment attachment : attachmentList) {
+        //附件大小(单位：byte)
+        int size = attachment.getSize();
+        //附件类型(MIME类型)
+        String fileType = attachment.getType();
+        //附件名称
+        String filename = attachment.getFilename();
+        //获取附件（已下载到本地）
+        File localFile = attachment.getFile();
+        //获取附件（还没下载到本地）
+        if (!localFile.exists()) {
+            //从邮件服务器中下载附件，下载完成回调
+            attachment.download(file -> Log.i(TAG, "附件所在的路径：" + file.getPath()));
+        }
+    }
+}
 ```
-
-## 结语
-了解上面的Draft类和Message类的功能，即可正式进入EmailKit的使用环节，请继续阅读后续文档内容。
