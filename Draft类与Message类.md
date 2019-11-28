@@ -70,9 +70,9 @@ List<Message.Content.Attachment> attachmentList = msg.getContent().getAttachment
 //判断该封邮件是否存在附件
 if (attachmentList != null) {
     for (Message.Content.Attachment attachment : attachmentList) {
-        //附件大小(单位：byte)
+        //附件大小（单位：byte）
         int size = attachment.getSize();
-        //附件类型(MIME类型)
+        //附件类型（MIME类型）
         String fileType = attachment.getType();
         //附件名称
         String filename = attachment.getFilename();
