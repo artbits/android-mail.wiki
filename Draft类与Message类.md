@@ -59,6 +59,12 @@ List<Message.Recipients.Cc> ccList = msg.getRecipients().getCcList();
 //邮件主题
 String subject = msg.getSubject();
 
+//获取邮件的标记状态。判断邮件是否已读，必需在获取邮件内容前调用，否则永远是true（即已读）。       
+//判断该封邮件是否已读
+boolean isRead = msg.getFlags().isRead();
+//判断该封邮件是否被星标
+boolean isStar = msg.getFlags().isStar();
+
 //以上方法在获取到Message对象时即可拿到数据，以下方法是懒加载，只有调用时才会去拉取数据。
 
 //正文的文本类型（text/plain或text/html）
