@@ -1,6 +1,6 @@
 #### [Home](https://github.com/mailhu/emailkit/wiki)
 #### [初始化与配置](https://github.com/mailhu/emailkit/wiki/%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E9%85%8D%E7%BD%AE)
-#### [服务器配置参数验证](https://github.com/mailhu/emailkit/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E9%AA%8C%E8%AF%81)
+#### [验证服务器配置参数](https://github.com/mailhu/emailkit/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E9%AA%8C%E8%AF%81)
 #### [SMTP与IMAP的服务类](https://github.com/mailhu/emailkit/wiki/SMTP%E4%B8%8EIMAP%E6%9C%8D%E5%8A%A1%E7%B1%BB)
 #### [Draft类与Message类](https://github.com/mailhu/emailkit/wiki/Draft%E7%B1%BB%E4%B8%8EMessage%E7%B1%BB)
 #### [邮件发送](https://github.com/mailhu/emailkit/wiki/%E5%8F%91%E9%80%81%E9%82%AE%E4%BB%B6)
