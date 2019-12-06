@@ -4,7 +4,7 @@ SMTP 的全称是“Simple Mail Transfer Protocol”，即简单邮件传输协�
 关于SMTP的更多详细内容，请查看[《SMTP百度百科》](https://baike.baidu.com/item/SMTP)
 
 ## SMTP服务类
-使用EmailKit发送邮件前需要通过相关的方法获取一个SMTPService对象，代码如下：
+使用EmailKit发送邮件前需要通过相关的方法获取SMTPService对象，代码如下：
 ```java
 //通过EmailKit.Config对象来获取SMTPService对象的方法
 SMTPService service = EmailKit.useSMTPService(config);
