@@ -6,7 +6,7 @@ SMTP 的全称是“Simple Mail Transfer Protocol”，即简单邮件传输协�
 ## SMTP服务类
 使用EmailKit发送邮件前需要通过相关的方法获取SMTPService对象，代码如下：
 ```java
-//通过EmailKit.Config对象来获取SMTPService对象的方法
+//这是获取SMTPService对象的方法，参数为EmailKit.Config对象
 SMTPService service = EmailKit.useSMTPService(config);
 ```
 ## IMAP简述
@@ -17,7 +17,7 @@ IMAP（Internet Mail Access Protocol）以前称作交互邮件访问协议（In
 ## IMAP服务类
 使用EmailKit获取邮箱中的邮件，对邮件进行各种操作，需要先获取IMAPService对象，代码如下:
 ```java
-//通过EmailKit.Config对象来获取SMTPService对象的方法
+//这是获取SMTPService对象的方法，参数为EmailKit.Config对象
 IMAPService service = EmailKit.useIMAPService(config);
 ```
 
