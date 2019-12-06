@@ -92,3 +92,27 @@ if (attachmentList != null) {
     }
 }
 ```
+
+判断附件是否已下载到本地的写法示例：
+```java
+//获取本地的附件文件
+File localFile = attachment.getFile();
+//判断一下附件文件是否存在
+if (localFile.exists()) {
+    //存在，打印附件的路径
+    Log.i(TAG, localFile.getPath());
+} else {
+    //不存在，先下载，再打印附件的路径
+    attachment.download(file -> Log.i(TAG, file.getPath()));
+}
+```
+
+调用系统的“打开方式”功能打开附件的示例：
+```java
+//设置类型和Uri对象
+String type = attachment.getType();
+Uri uri = Uri.fromFile(attachment.getFile());
+//选择打开附件的方式
+Intent intent = new Intent().setAction(Intent.ACTION_VIEW).setDataAndType(uri, type);
+startActivity(intent);
+```
