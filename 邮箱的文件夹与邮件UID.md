@@ -40,14 +40,22 @@ Outlook:
 ## 获取邮箱的文件夹
 上面示例展示的是如何获取邮箱文件夹的名称，现在是展示如何获取邮箱中的某一个文件夹，即获取文件夹对象（获取文件夹对象可以进行读取邮件，删除邮件，移动邮件等操作），示例如下：
 ```java
-//获取收件箱对象
-Inbox inbox = EmailKit.useIMAPService(config).getInbox();
+//使用IMAP服务
+IMAPService service = EmailKit.useIMAPService(config);
 
-//获取草稿箱对象（因不同邮箱的草稿箱命名不一样，有可能该方法失效）
-DraftBox draftBox = EmailKit.useIMAPService(config).getDraftBox();
+//通用方法：通过文件夹名称获取文件夹对象
+//获取收件箱
+Folder inbox1 = service.getFolder("INBOX");
+//获取草稿箱
+Folder drafts = service.getFolder("Drafts");
+//获取垃圾箱
+Folder junk = service.getFolder("Junk");
 
-//通过文件夹名称获取文件夹对象，通用方法
-Folder folder = EmailKit.useIMAPService(config).getFolder("INBOX");
+//便捷方法：通过特定的方法获取文件夹对象
+//获取收件箱
+Inbox inbox = service.getInbox();
+//获取草稿箱（可能有未知Bug，但目前还没发现）
+DraftBox draftBox = service.getDraftBox();
 ```
 
 ## 邮件的UID
